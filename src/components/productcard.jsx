@@ -17,7 +17,7 @@ function ProductCard({ product }) {
                 ⭐ {product.rating.rate} ({product.rating.count})
             </p>
 
-            {/* Show description if the button is clicked */}
+
             {showDescription && (
                 <p className="mt-3 text-gray-700">{product.description}</p>
             )}
@@ -25,7 +25,7 @@ function ProductCard({ product }) {
             <button
                 className="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm"
                 onClick={() => setShowDescription(true)}
-                disabled={showDescription} // Prevents multiple clicks
+                disabled={showDescription}
             >
                 See More
             </button>

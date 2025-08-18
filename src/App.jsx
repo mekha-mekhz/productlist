@@ -1,16 +1,31 @@
-import React from 'react';
-import ProductList from './components/productlist';
-import products from './data/products.json';
+import React, { useState } from "react";
+import ProductList from "./components/ProductList";
+import CategoryFilter from "./components/Categoryfilter";
+import productsData from "./data/products.json";
 
 function App() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+
+  const categories = [...new Set(productsData.map((p) => p.category))];
+
+
+  let filteredProducts = productsData;
+  if (selectedCategory !== "All") {
+    filteredProducts = productsData.filter(
+      (p) => p.category === selectedCategory
+    );
+  }
+
   return (
-    <div className="bg-gray-100 min-h-screen">
-      <h1 className="text-center text-4xl font-bold p-6 bg-green-500 text-white">
-        PRODUCT LIST
-      </h1>
-
-
-      <ProductList products={products} />
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">🛍 Product Listing</h1>
+      <CategoryFilter
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+      />
+      <ProductList products={filteredProducts} />
     </div>
   );
 }
